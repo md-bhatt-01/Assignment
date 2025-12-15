@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TECHFEST | Tech Conference</title>
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', system-ui, sans-serif;
+        }
+        
+        body {
+            background: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header */
+        header {
+            background: #0a2540;
+            color: white;
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+        
+        .logo span {
+            color: #00a8e8;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav li {
+            margin-left: 1.5rem;
+        }
+        
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        nav a:hover {
+            color: #00a8e8;
+        }
+        
+        /* Hero */
+        .hero {
+            background: linear-gradient(135deg, #0a2540 0%, #1a365d 100%);
+            color: white;
+            text-align: center;
+            padding: 4rem 1rem;
+        }
+        
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto 2rem;
+            opacity: 0.9;
+        }
+        
+        .btn {
+            display: inline-block;
+            background: #ff6b35;
+            color: white;
+            padding: 0.8rem 2rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        
+        .btn:hover {
+            background: #e55a2b;
+            transform: translateY(-3px);
+        }
+        
+        /* Sections */
+        section {
+            padding: 4rem 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        
+        .section-title h2 {
+            font-size: 2rem;
+            color: #0a2540;
+            margin-bottom: 0.5rem;
+        }
+        
+        /* Speakers */
+        .speakers-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+        
+        .speaker-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            transition: transform 0.3s;
+        }
+        
+        .speaker-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .speaker-img {
+            height: 200px;
+            width: 100%;
+            object-fit: cover;
+        }
+        
+        .speaker-info {
+            padding: 1.5rem;
+        }
+        
+        .speaker-name {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 0.3rem;
+            color: #0a2540;
+        }
+        
+        .speaker-title {
+            color: #00a8e8;
+            font-weight: 600;
+            margin-bottom: 0.8rem;
+        }
+        
+        /* Schedule */
+        .schedule-tabs {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 2rem;
+        }
+        
+        .tab {
+            padding: 0.7rem 1.5rem;
+            background: white;
+            border: none;
+            border-bottom: 3px solid transparent;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        
+        .tab.active {
+            color: #00a8e8;
+            border-bottom-color: #00a8e8;
+        }
+        
+        .schedule-content {
+            background: white;
+            border-radius: 10px;
+            padding: 2rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+        }
+        
+        .schedule-item {
+            display: flex;
+            padding: 1rem 0;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .schedule-item:last-child {
+            border-bottom: none;
+        }
+        
+        .time {
+            flex: 0 0 100px;
+            font-weight: 700;
+            color: #0a2540;
+        }
+        
+        .details {
+            flex: 1;
+        }
+        
+        /* Form */
+        .form-container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 10px;
+            padding: 2.5rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        /* Footer */
+        footer {
+            background: #0a2540;
+            color: white;
+            text-align: center;
+            padding: 2rem 0;
+        }
+        
+        .social-icons {
+            margin: 1rem 0;
+        }
+        
+        .social-icons a {
+            color: white;
+            margin: 0 0.5rem;
+            font-size: 1.2rem;
+            transition: color 0.3s;
+        }
+        
+        .social-icons a:hover {
+            color: #00a8e8;
+        }
+        
+
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">TECH<span>FEST</span></div>
+                <div class="menu-toggle" id="menuToggle">
+                    <i class="fas fa-bars"></i>
+                </div>
+                <nav id="navMenu">
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#speakers">Speakers</a></li>
+                        <li><a href="#schedule">Schedule</a></li>
+                        <li><a href="#register">Register</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <h1>TECHFEST 2024</h1>
+            <p>Join the premier technology conference featuring industry leaders, innovative workshops, and networking opportunities.</p>
+            <a href="#register" class="btn">Register Now</a>
+        </div>
+    </section>
+
+    <!-- Speakers Section -->
+    <section id="speakers">
+        <div class="container">
+            <div class="section-title">
+                <h2>Featured Speakers</h2>
+                <p>Learn from industry experts and thought leaders</p>
+            </div>
+            <div class="speakers-grid">
+                <div class="speaker-card">
+                    <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Speaker" class="speaker-img">
+                    <div class="speaker-info">
+                        <h3 class="speaker-name">Dr. Sarah Chen</h3>
+                        <p class="speaker-title">AI Research Director</p>
+                        <p>Leading AI innovations at TechCorp with 15+ years experience.</p>
+                    </div>
+                </div>
+                <div class="speaker-card">
+                    <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Speaker" class="speaker-img">
+                    <div class="speaker-info">
+                        <h3 class="speaker-name">James Rodriguez</h3>
+                        <p class="speaker-title">Cybersecurity Expert</p>
+                        <p>Author of "Secure by Design" and industry security consultant.</p>
+                    </div>
+                </div>
+                <div class="speaker-card">
+                    <img src="https://randomuser.me/api/portraits/women/68.jpg" alt="Speaker" class="speaker-img">
+                    <div class="speaker-info">
+                        <h3 class="speaker-name">Priya Sharma</h3>
+                        <p class="speaker-title">Blockchain Architect</p>
+                        <p>Building decentralized solutions for enterprise applications.</p>
+                    </div>
+                </div>
+                <div class="speaker-card">
+                    <img src="https://randomuser.me/api/portraits/men/75.jpg" alt="Speaker" class="speaker-img">
+                    <div class="speaker-info">
+                        <h3 class="speaker-name">Marcus Johnson</h3>
+                        <p class="speaker-title">Cloud Solutions Lead</p>
+                        <p>Specializing in scalable cloud infrastructure and DevOps.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Schedule Section -->
+    <section id="schedule">
+        <div class="container">
+            <div class="section-title">
+                <h2>Event Schedule</h2>
+                <p>Two days of inspiring talks and workshops</p>
+            </div>
+            <div class="schedule-tabs">
+                <button class="tab active" data-day="day1">Day 1</button>
+                <button class="tab" data-day="day2">Day 2</button>
+            </div>
+            <div class="schedule-content">
+                <div class="schedule-day active" id="day1">
+                    <div class="schedule-item">
+                        <div class="time">9:00 AM</div>
+                        <div class="details">
+                            <h3>Opening Keynote</h3>
+                            <p>The Future of Technology</p>
+                            <p class="speaker-title">Dr. Sarah Chen</p>
+                        </div>
+                    </div>
+                    <div class="schedule-item">
+                        <div class="time">11:00 AM</div>
+                        <div class="details">
+                            <h3>AI Workshop</h3>
+                            <p>Hands-on Machine Learning</p>
+                            <p class="speaker-title">Priya Sharma</p>
+                        </div>
+                    </div>
+                    <div class="schedule-item">
+                        <div class="time">2:00 PM</div>
+                        <div class="details">
+                            <h3>Cybersecurity Panel</h3>
+                            <p>Threats & Protection Strategies</p>
+                            <p class="speaker-title">James Rodriguez</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="schedule-day" id="day2">
+                    <div class="schedule-item">
+                        <div class="time">9:30 AM</div>
+                        <div class="details">
+                            <h3>Cloud Architecture</h3>
+                            <p>Building Scalable Systems</p>
+                            <p class="speaker-title">Marcus Johnson</p>
+                        </div>
+                    </div>
+                    <div class="schedule-item">
+                        <div class="time">1:00 PM</div>
+                        <div class="details">
+                            <h3>Networking Lunch</h3>
+                            <p>Connect with industry professionals</p>
+                        </div>
+                    </div>
+                    <div class="schedule-item">
+                        <div class="time">3:30 PM</div>
+                        <div class="details">
+                            <h3>Closing Ceremony</h3>
+                            <p>Awards and Future Outlook</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Registration Form -->
+    <section id="register">
+        <div class="container">
+            <div class="section-title">
+                <h2>Register Now</h2>
+                <p>Secure your spot at TECHFEST 2024</p>
+            </div>
+            <div class="form-container">
+                <form id="registrationForm">
+                    <div class="form-group">
+                        <label for="name">Full Name</label>
+                        <input type="text" id="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Phone Number</label>
+                        <input type="tel" id="phone">
+                    </div>
+                    <div class="form-group">
+                        <label for="ticket">Ticket Type</label>
+                        <select id="ticket" required>
+                            <option value="">Select ticket type</option>
+                            <option value="standard">Standard Pass ($199)</option>
+                            <option value="vip">VIP Pass ($349)</option>
+                            <option value="student">Student Pass ($99)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="day">Preferred Day</label>
+                        <select id="day">
+                            <option value="both">Both Days</option>
+                            <option value="day1">Day 1 Only</option>
+                            <option value="day2">Day 2 Only</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn" style="width:100%;">Complete Registration</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="logo">TECH<span>FEST</span></div>
+            <p>October 15-16, 2024 | Delhi Convention Center</p>
+            <div class="social-icons">
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-linkedin"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-facebook"></i></a>
+            </div>
+            <p>&copy; 2024 TECHFEST. All rights reserved.</p>
+        </div>
+    </footer>
+
+    
+</body>
+</html>
